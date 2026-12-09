@@ -2,11 +2,11 @@
 Options -Indexes
 DirectoryIndex index.html
 
-# Always use https://eastwestlogbd.com (no www, no plain http)
+# Always use https://www.eastwestlogbd.com (www, never plain http)
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://eastwestlogbd.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.eastwestlogbd.com%{REQUEST_URI} [L,R=301]
 
 ErrorDocument 404 /404.html
 

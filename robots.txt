@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /send-quote.php
-Sitemap: https://eastwestlogbd.com/sitemap.xml
+Sitemap: https://www.eastwestlogbd.com/sitemap.xml
