@@ -38,6 +38,27 @@
 
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
+  /* ---------- Hero film (shipping site): loads after the poster, skipped for reduced motion / data saver ---------- */
+  var hv = $('.hero-media');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (hv && !reduce && !saveData && hv.canPlayType('video/mp4')) {
+    var reel = $('.reel'), reelT = reel && $('.reel-t', reel);
+    hv.src = win.matchMedia('(min-width: 760px)').matches ? hv.getAttribute('data-src') : hv.getAttribute('data-src-sm');
+    hv.addEventListener('playing', function () { hv.classList.add('on'); if (reel) reel.hidden = false; }, { once: true });
+    var setReel = function (paused) {
+      if (!reel) return;
+      reel.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      reel.classList.toggle('paused', paused);
+      reelT.textContent = reel.getAttribute(paused ? 'data-play' : 'data-pause');
+    };
+    if (reel) reel.addEventListener('click', function () {
+      if (hv.paused) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); setReel(false); }
+      else { hv.pause(); setReel(true); }
+    });
+    var start = function () { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (doc.readyState === 'complete') start(); else win.addEventListener('load', start, { once: true });
+  }
+
   /* ---------- Quote finder: Ocean / Air / Road tabs set the service ---------- */
   var finder = $('.finder');
   if (finder) {
