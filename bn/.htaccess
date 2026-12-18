@@ -1,0 +1,2 @@
+# Bangla pages get the Bangla "not found" page
+ErrorDocument 404 /bn/404.html

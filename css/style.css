@@ -1,21 +1,20 @@
 /* East West Logistics: navy and signal red */
-:root{--navy:#0a1f3d;--accent:#c8102e;--accent-d:#a30c25;--accent-text:#c8102e;--accent-light:#ff6b78;--on-accent:#fff}
+:root{--navy:#0b2447;--accent:#d21534;--accent-d:#ab0e28;--accent-text:#c4122f;--accent-light:#ff8590;--on-accent:#fff}
 /* East West design system: corporate editorial.
    Shared by East West Logistics and East West Shipping. Brand tokens live in tokens-*.css.
-   Rules: sharp corners (2px), hairline rules instead of cards, serif display + Inter text,
+   Rules: soft corners, hairline rules instead of cards, wide Archivo headings + Inter text,
    real photography, one accent colour, calm motion. */
 @font-face{font-family:"Inter";font-style:normal;font-weight:300 800;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:300 600;font-display:swap;src:url(../assets/fonts/newsreader-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 700;font-stretch:100% 112%;font-display:swap;src:url(../assets/fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/noto-bengali.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+200C-200D,U+20B9,U+25CC}
 
 :root{
-  --paper:#fff; --stone:#f4f3ef; --ink:#0d1624; --muted:#586272; --line:#dcdfe4; --line-d:rgba(255,255,255,.16);
-  --on-dark:rgba(255,255,255,.74);
-  --r:2px;
+  --paper:#fff; --stone:#eff4f9; --ink:#0c1a2e; --muted:#4e5c70; --line:#d6dfe9; --line-d:rgba(255,255,255,.16);
+  --on-dark:rgba(255,255,255,.8);
+  --r:8px; --r-lg:14px;
   --sans:"Inter","Noto Sans Bengali",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:"Newsreader","Noto Sans Bengali",Georgia,"Times New Roman",serif;
-  --ease:cubic-bezier(.2,.7,.2,1); --header-h:76px; --gut:clamp(20px,4vw,48px);
+  --display:"Archivo","Inter","Noto Sans Bengali",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1); --header-h:76px; --gut:clamp(20px,4vw,48px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -24,13 +23,13 @@ html[lang="bn"] body{font-family:"Noto Sans Bengali","Inter",ui-sans-serif,syste
 img,svg,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
-h1{font-size:clamp(2.8rem,6vw,5.4rem);letter-spacing:-.03em;line-height:1.02}
-h2{font-size:clamp(2.1rem,4vw,3.4rem)}
-h3{font-size:1.45rem;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+h1,h2,h3,h4{font-family:var(--display);font-weight:620;font-stretch:108%;line-height:1.1;text-wrap:balance;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,5vw,4.5rem);letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}
+h3{font-size:1.3rem;font-weight:620;letter-spacing:-.01em;line-height:1.2}
 h4{font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3{font-family:"Noto Sans Bengali","Inter",sans-serif;font-weight:600;line-height:1.3;letter-spacing:0}
-h1 em,h2 em{font-style:italic;color:var(--accent-text)}
+h1 em,h2 em{font-style:normal;color:var(--accent-text)}
 .on-dark h1 em,.on-dark h2 em,.hero h1 em,.band h2 em{color:var(--accent-light)}
 html[lang="bn"] h1 em,html[lang="bn"] h2 em{font-style:normal}
 p{margin:0 0 1em}
@@ -92,7 +91,7 @@ html[lang="bn"] .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.9re
 .nav-links > a:not(.btn):hover,.nav-links > a[aria-current="page"]{color:var(--ink)}
 .nav-links > a:not(.btn):hover::after,.nav-links > a[aria-current="page"]::after{transform:scaleX(1)}
 .lang{display:inline-flex;align-items:center;margin:0 14px 0 8px;font-size:.78rem;font-weight:600;border:1px solid var(--line);border-radius:var(--r)}
-.lang a{padding:6px 10px;color:#7b8492}
+.lang a{padding:6px 10px;color:#5b6472}
 .lang a.on{background:var(--navy);color:#fff}
 .lang a:not(.on):hover{color:var(--ink)}
 .menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;align-items:center;justify-content:center}
@@ -106,10 +105,10 @@ html[lang="bn"] .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.9re
 /* Hero (full-bleed photograph) */
 .hero{position:relative;isolation:isolate;color:#fff;background:var(--navy);display:flex;align-items:center;min-height:clamp(520px,66vh,700px);padding:clamp(56px,7vw,96px) 0 clamp(110px,11vw,150px)}
 .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,34,.94) 0%,rgba(6,16,34,.78) 42%,rgba(6,16,34,.28) 100%),linear-gradient(0deg,rgba(6,16,34,.6),transparent 45%)}
-.hero h1{max-width:13ch;margin-bottom:26px}
-.hero .lead{font-size:clamp(1.05rem,1.4vw,1.22rem);max-width:54ch;color:rgba(255,255,255,.84);margin-bottom:34px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,20,40,.95) 0%,rgba(0,20,40,.8) 42%,rgba(0,20,40,.35) 100%),linear-gradient(0deg,rgba(0,20,40,.65),transparent 45%)}
+.hero h1{max-width:14ch;margin-bottom:28px;font-size:clamp(2.4rem,5vw,4.5rem)}
+.hero .lead{font-size:clamp(1.08rem,1.5vw,1.3rem);max-width:56ch;color:rgba(255,255,255,.88);margin-bottom:40px;line-height:1.65;font-weight:500}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap}
 
 /* Finder (overlaps hero) */
 .lift{position:relative;z-index:5;margin-top:calc(-1 * clamp(64px,7vw,92px))}
@@ -150,7 +149,7 @@ html[lang="bn"] .finder-row label span{letter-spacing:0;text-transform:none;font
 /* Index (service list) */
 .index{border-top:1px solid var(--ink)}
 .row{position:relative;display:grid;grid-template-columns:72px minmax(220px,1.05fr) 1.5fr auto;gap:clamp(16px,3vw,44px);align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:background .3s,padding .3s var(--ease),margin .3s var(--ease)}
-.row .n{font-family:var(--serif);font-size:1.1rem;color:var(--muted);font-feature-settings:"lnum"}
+.row .n{font-family:var(--display);font-size:1.1rem;color:var(--muted);font-feature-settings:"lnum"}
 .row h3{margin:0;font-size:clamp(1.4rem,2.2vw,1.9rem)}
 .row p{margin:0;color:var(--muted);max-width:58ch}
 .row .go{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
@@ -179,7 +178,7 @@ a.row:hover .go .icon{transform:translateX(2px)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
 .step{padding:30px 30px 0 0}
 .step + .step{padding-left:30px;border-left:1px solid var(--line)}
-.step .n{font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--accent-text);margin-bottom:22px;font-feature-settings:"lnum";font-weight:300}
+.step .n{font-family:var(--display);font-size:3.6rem;line-height:1;color:var(--accent-text);margin-bottom:22px;font-feature-settings:"lnum";font-weight:300}
 .step h3{font-size:1.3rem}
 .step p{color:var(--muted);font-size:.95rem;margin:0}
 
@@ -212,7 +211,7 @@ html[lang="bn"] .points h3{font-weight:600}
 .map-head h2{margin:0;max-width:none}
 .map-head h2 .l2{display:block;color:rgba(255,255,255,.55)}
 .bignum{display:flex;align-items:flex-end;gap:16px}
-.bignum b{font-family:var(--serif);font-size:clamp(4rem,8vw,6.4rem);line-height:.8;font-weight:300;letter-spacing:-.04em}
+.bignum b{font-family:var(--display);font-size:clamp(4rem,8vw,6.4rem);line-height:.8;font-weight:300;letter-spacing:-.04em}
 .bignum span{font-size:.8rem;color:var(--on-dark);max-width:18ch;line-height:1.45}
 .tabs{display:flex;gap:0;flex-wrap:wrap;margin:38px 0 14px;border-bottom:1px solid var(--line-d)}
 .tabs button{position:relative;background:transparent;border:0;color:rgba(255,255,255,.55);font-weight:500;font-size:.86rem;padding:12px 20px 14px 0;margin-right:12px;cursor:pointer;transition:color .2s}
@@ -242,7 +241,7 @@ html[lang="bn"] .map-foot .r{text-transform:none;letter-spacing:0;font-size:.78r
 .faq-wrap .lead-col p{color:var(--muted);max-width:34ch}
 .faq{border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:var(--serif);font-size:1.28rem;line-height:1.3}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:var(--display);font-size:1.28rem;line-height:1.3}
 html[lang="bn"] .faq summary{font-family:"Noto Sans Bengali",sans-serif;font-size:1.08rem;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
@@ -286,7 +285,7 @@ html[lang="bn"] .faq summary{font-family:"Noto Sans Bengali",sans-serif;font-siz
 /* Inner pages */
 .page-top{background:var(--stone);border-bottom:1px solid var(--line);padding:clamp(52px,7vw,104px) 0 clamp(40px,5vw,72px)}
 .page-top .container{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,6vw,96px);align-items:end}
-.page-top h1{font-size:clamp(2.7rem,5.4vw,4.8rem);margin:0}
+.page-top h1{font-size:clamp(2.3rem,4.5vw,3.9rem);margin:0}
 .page-top p{color:var(--muted);font-size:1.08rem;max-width:46ch;margin:0}
 .crumbs{display:flex;gap:10px;font-size:.78rem;font-weight:500;color:var(--muted);margin-bottom:26px;letter-spacing:.02em}
 .crumbs a:hover{color:var(--ink);text-decoration:underline}
@@ -331,7 +330,7 @@ html[lang="bn"] .clist b{letter-spacing:.02em;text-transform:none;font-size:.82r
 .member .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:transform .8s var(--ease),filter .5s}
 .member:hover .ph img{transform:scale(1.04);filter:none}
 .member .sample{position:absolute;left:0;top:14px;background:var(--navy);color:#fff;padding:5px 12px;font-size:.66rem;font-weight:600;letter-spacing:.12em}
-.member b{display:block;margin-top:16px;font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.member b{display:block;margin-top:16px;font-family:var(--display);font-size:1.25rem;font-weight:500}
 .member span.role{display:block;color:var(--muted);font-size:.88rem}
 .member .soc{display:flex;gap:10px;margin-top:10px;color:#9aa1ac}
 .member .soc .icon{width:16px;height:16px}
@@ -456,3 +455,27 @@ html[lang="bn"] .clist b{letter-spacing:.02em;text-transform:none;font-size:.82r
 }
 
 .logo-img{height:44px;width:auto;max-width:72px;object-fit:contain;flex:none}
+
+/* Soft surfaces and smooth motion */
+.finder,.tcard,.form-card,.aside{border-radius:var(--r-lg)}
+.finder,.lang{overflow:hidden}
+.photo-fig img,.member .ph{border-radius:var(--r-lg)}
+a.row{border-radius:var(--r)}
+.step .n,.bignum b{font-weight:500;font-stretch:108%}
+.faq summary{font-weight:600;font-size:1.12rem;transition:color .25s}
+.faq summary:hover{color:var(--accent-text)}
+.btn-accent:hover,.btn-wa:hover{box-shadow:0 10px 24px -12px rgba(11,36,71,.55)}
+.btn{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0);transition-duration:.1s}
+.js .reveal{transform:translateY(14px);transition-duration:.9s}
+.js .reveal.in{transform:none}
+[data-pane]:not([hidden]){animation:pane .4s var(--ease)}
+@keyframes pane{from{opacity:0;transform:translateY(6px)}}
+@supports (interpolate-size:allow-keywords){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.btn:hover{transform:none}}
